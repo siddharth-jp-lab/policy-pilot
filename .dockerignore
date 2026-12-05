@@ -1,0 +1,9 @@
+.venv
+.git
+.env
+var
+data
+.pytest_cache
+.ruff_cache
+submission
+**/__pycache__
