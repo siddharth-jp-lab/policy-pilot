@@ -13,6 +13,7 @@ from __future__ import annotations
 from contextlib import asynccontextmanager
 from datetime import date
 
+import openai
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
@@ -68,7 +69,12 @@ def health() -> dict:
 @app.post("/ask", response_model=AskResponse)
 async def ask(req: AskRequest) -> AskResponse:
     pilot: PolicyPilot = _state["pilot"]
-    res = await pilot.ask(req.question, req.as_of)
+    try:
+        res = await pilot.ask(req.question, req.as_of)
+    except openai.APIStatusError as exc:  # quota, auth, model errors from the LLM provider
+        raise HTTPException(503, f"LLM provider error ({exc.status_code}): {exc.message}") from exc
+    except openai.APIConnectionError as exc:
+        raise HTTPException(503, "LLM provider unreachable") from exc
     return AskResponse(
         answer=res.answer,
         as_of=res.as_of,
