@@ -18,7 +18,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
-from policy_pilot.agent import PolicyPilot
+from policy_pilot.agent import MissingAPIKeyError, PolicyPilot
 
 _state: dict = {}
 
@@ -73,6 +73,8 @@ async def ask(req: AskRequest) -> AskResponse:
         res = await pilot.ask(req.question, req.as_of)
     except openai.APIStatusError as exc:  # quota, auth, model errors from the LLM provider
         raise HTTPException(503, f"LLM provider error ({exc.status_code}): {exc.message}") from exc
+    except MissingAPIKeyError as exc:
+        raise HTTPException(503, str(exc)) from exc
     except openai.APIConnectionError as exc:
         raise HTTPException(503, "LLM provider unreachable") from exc
     return AskResponse(

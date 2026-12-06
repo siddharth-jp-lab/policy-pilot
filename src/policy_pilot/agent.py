@@ -11,6 +11,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import os
 import time
 from dataclasses import dataclass, field
 from datetime import date
@@ -271,12 +272,14 @@ class AgentResult:
         return {"id": qid, **out} if qid else out
 
 
+class MissingAPIKeyError(RuntimeError):
+    """Raised when a question needs the LLM but OPENAI_API_KEY is not set."""
+
+
 class PolicyPilot:
     """Long-lived service object: one store, one index, one OpenAI client."""
 
     def __init__(self, store: Store | None = None, use_graph: bool | None = None) -> None:
-        from openai import AsyncOpenAI
-
         s = get_settings()
         self.settings = s
         self.store = store or Store()
@@ -284,7 +287,20 @@ class PolicyPilot:
         self.index = GraphIndex() if use_graph else None
         self.retriever = Retriever(self.store, self.index)
         self.checker = CitationChecker(self.store)
-        self.client = AsyncOpenAI(max_retries=4, timeout=180)
+        self._client = None
+
+    @property
+    def client(self):
+        """Created on first use, so the store, documents and change feed work without a key."""
+        if self._client is None:
+            if not os.environ.get("OPENAI_API_KEY"):
+                raise MissingAPIKeyError(
+                    "OPENAI_API_KEY is not set; add it to .env to ask questions"
+                )
+            from openai import AsyncOpenAI
+
+            self._client = AsyncOpenAI(max_retries=4, timeout=180)
+        return self._client
 
     async def close(self) -> None:
         if self.index is not None:
