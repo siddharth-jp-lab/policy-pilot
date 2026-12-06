@@ -64,7 +64,9 @@ for t in timings:
     print("part", i, "ok", flush=True)
 
 lst = OUT / "parts.txt"
-lst.write_text("".join(f"file '{p}'\n" for p in parts))
+lst.write_text(
+    "".join(f"file '{p.resolve()}'\n" for p in parts)
+)  # concat resolves relative to the list
 run(
     [
         "ffmpeg",

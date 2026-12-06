@@ -130,5 +130,5 @@ the challenge data are skipped when it has not been fetched.
 - [submission/EVAL_REPORT.md](submission/EVAL_REPORT.md)
 - [submission/changes_applied.md](submission/changes_applied.md)
 - [submission/registry_checks.md](submission/registry_checks.md): 88 registry/document discrepancies
-- [submission/DEMO.md](submission/DEMO.md): demo video script
+- [submission/demo/policypilot-demo.mp4](submission/demo/policypilot-demo.mp4): demo video (6 min), script in [DEMO.md](submission/DEMO.md)
 - [docs/plans/](docs/plans/): the plan written before each feature

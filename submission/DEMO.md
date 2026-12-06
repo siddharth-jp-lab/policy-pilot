@@ -7,9 +7,10 @@ summary and `pytest`), narrates with macOS `say`, and writes
 `submission/demo/policypilot-demo.mp4`, about 6–7 minutes long. The wait for each answer is
 trimmed in the edit; the UI still shows the real time each answer took.
 
-**Status:** the scripts are committed. The recording itself is pending because the OpenAI
-account ran out of credits again (2026-12-06). With credits:
-`uv run policy-pilot serve &` then `scripts/demo/make_video.sh`.
+**Video:** [submission/demo/policypilot-demo.mp4](demo/policypilot-demo.mp4) (6 min 10 s,
+recorded 2026-12-06 against the live system after all three releases). A 1 min 45 s highlight
+clip for social posts is at [submission/demo/policypilot-clip.mp4](demo/policypilot-clip.mp4).
+To regenerate: `uv run policy-pilot serve &` then `scripts/demo/make_video.sh`.
 
 The outline below is what the video covers. The exact narration and questions are in
 `scripts/demo/record.py`.

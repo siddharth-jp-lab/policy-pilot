@@ -98,3 +98,14 @@ def test_markdown_marks_are_ignored():
     assert normalize("Submit to queue **FRAUD-ELDER-INTAKE**.") == normalize(
         "Submit to queue FRAUD-ELDER-INTAKE."
     )
+
+
+def test_shorten_quote_keeps_a_verbatim_prefix():
+    from policy_pilot.citations import MAX_QUOTE, shorten_quote
+
+    table = "\n".join(f"| Field {i} | Value {i} |" for i in range(60))
+    short = shorten_quote(table)
+    assert len(short) <= MAX_QUOTE
+    assert table.startswith(short)
+    assert short.endswith("|")
+    assert shorten_quote("A short sentence.") == "A short sentence."

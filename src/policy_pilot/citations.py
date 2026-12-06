@@ -75,6 +75,25 @@ def _strip_list_marker(q: str) -> str:
     return re.sub(r"^\s*(?:[-*•]|\d+[.)])\s+", "", q.strip())
 
 
+MAX_QUOTE = 400
+
+
+def shorten_quote(quote: str, limit: int = MAX_QUOTE) -> str:
+    """Trim an over-long verified quote to a prefix ending at a line or sentence boundary.
+
+    A prefix of a verbatim substring is still verbatim, so the result stays verifiable.
+    """
+    if len(quote) <= limit:
+        return quote
+    head = quote[:limit]
+    for sep in ("\n", ". ", "; "):
+        cut = head.rfind(sep)
+        if cut >= limit // 3:
+            return head[: cut + (1 if sep != "\n" else 0)].rstrip()
+    cut = head.rfind(" ")
+    return head[: cut if cut > 0 else limit].rstrip()
+
+
 @dataclass
 class CheckedCitation:
     doc_id: str
@@ -192,6 +211,13 @@ class CitationChecker:
                     )
                     continue
             problems.append(f"{doc_id} v{version}: quote not found in the document; dropped")
+        for cc in checked:
+            if len(cc.quote) > MAX_QUOTE:
+                problems.append(
+                    f"{cc.doc_id} v{cc.version}: quote is {len(cc.quote)} characters; quote only the one "
+                    "sentence or table row that states the fact"
+                )
+                cc.quote = shorten_quote(cc.quote)
         # one citation per document version (the first, which the model ranked highest)
         uniq: dict[tuple[str, int], CheckedCitation] = {}
         for cc in checked:

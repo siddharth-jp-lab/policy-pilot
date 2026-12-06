@@ -143,7 +143,9 @@ The model proposes `{doc_id, version, quote}`. The checker then:
 3. otherwise repairs the quote to the closest line if similarity ≥ 0.8;
 4. otherwise drops it and asks the model to fix and resubmit (up to 3 attempts).
 
-The checker keeps at most one citation per document version. It then adds up to 3 other
+Quotes over 400 characters, such as a whole control table, go back to the model with a request
+for the one sentence or table row that states the fact; if it still sends one, the checker cuts it
+at a line or sentence boundary, which keeps it verbatim. The checker keeps at most one citation per document version. It then adds up to 3 other
 in-force documents that contain the same sentence, because procedures repeat policy
 sentences word for word.
 

@@ -100,8 +100,8 @@ SEGMENTS = [
         "kind": "ask",
         "as_of": "2026-11-23",
         "q": "I found 'Provisional Credit Procedure FINAL.docx' on the shared drive. Is it the current procedure?",
-        "say": "Unofficial copies. Stray files on the shared drive are linked to the official version they copy, "
-        "and they never govern an answer.",
+        "say": "Unofficial copies. Stray files on the shared drive are never treated as governing. "
+        "The answer points to the controlled procedure in the Disputes Ops Library, with short, verified quotes.",
     },
     {
         "kind": "ask",
