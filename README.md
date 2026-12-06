@@ -41,49 +41,26 @@ publishing new versions, some effective in the future. A correct answer needs:
 ## Architecture
 
 ```mermaid
-flowchart TB
-    subgraph OFFLINE["Ingest (offline)"]
-        direction LR
-        DATA["data/challenge<br/>(scripts/fetch_data.sh)"] --> P["Parsers<br/>docx · pdf + vision OCR · html<br/>eml · xlsx · pptx"]
-        P --> M["Metadata from the document<br/>control table · wiki header · Date:"]
-        M --> RC["DMS registry cross-check<br/>(document wins)"]
-        RC --> L["Lineage families + copies<br/>DOP-211 ≡ CPS-SOP-211"]
-        L --> W["Validity windows<br/>per family"]
-    end
-
-    subgraph FEEDS["Change feed"]
-        direction LR
-        FEED["changes/release-*/events.jsonl"] --> CF["Processor<br/>UPSERT · RETIRE · DELETE<br/>idempotent by event_id"]
-    end
-
-    subgraph STORES["Stores"]
-        direction LR
-        DB[("SQLite — source of truth<br/>versions (windows, published, retired, deleted, copy_of)<br/>chunks + FTS5 · edges · change_events · registry_checks")]
-        KG[("LightRAG — graph + vectors<br/>one doc per version, id = DOC@version<br/>Document · Regulation · Requirement · Role · Team<br/>System · Product · Finding · Event")]
-        DB -- "index (gpt-5.4-mini + embeddings)" --> KG
-    end
-
-    subgraph SERVE["Answering"]
-        direction LR
-        IF["CLI · FastAPI · Web UI<br/>(docker compose)"] -- "question + as_of" --> AG["Agent<br/>OpenAI Responses API, gpt-5.5<br/>budgeted tool loop"]
-        AG -- search_documents --> RT["Retriever<br/>BM25 ⊕ LightRAG (RRF)<br/>→ status_at(as_of) filter"]
-        RT -- "hits + hidden matches" --> AG
-        AG <--> TL["Tools<br/>read_document · list_versions · related_documents<br/>compute_deadline · elapsed_days (Fed calendar)<br/>lookup_case · query_case_database (read-only SQL)<br/>regulation_text · official_interpretation"]
-        AG -- submit_answer --> CC["CitationChecker<br/>verify · correct version<br/>repair · drop · expand"]
-        CC -- "problems: retry (≤ 3)" --> AG
-        CC -- "verified" --> OUT["answer · as_of · citations<br/>reg_refs · refused"]
-    end
-
-    W --> DB
+flowchart LR
+    DOCS["364 documents · 5 systems<br/>docx · pdf · html · eml · xlsx · pptx"] --> ING["Ingest<br/>parse + OCR · metadata from the document<br/>registry check · lineage · validity windows"]
+    FEED["Change releases<br/>events.jsonl"] --> CF["Change feed<br/>UPSERT · RETIRE · DELETE"]
+    ING --> DB[("SQLite<br/>versions · FTS5 · edges<br/>change_events")]
     CF --> DB
-    CF -- "delete + insert per version" --> KG
+    DB -- index --> KG[("LightRAG<br/>graph + vectors")]
+    CF --> KG
+    UI["CLI · FastAPI · Web UI"] -- "question + as_of" --> AG["Agent<br/>gpt-5.5 tool loop"]
+    AG <-- search --> RT["Retriever<br/>BM25 ⊕ graph · RRF<br/>status on as-of date"]
     DB --> RT
     KG --> RT
-    DB --> TL
+    AG <--> TL["Tools<br/>business-day calendar · case SQL<br/>regulation text · versions"]
+    AG -- submit --> CC["Citation checker<br/>quote must be in that version"]
+    CC -- retry --> AG
+    CC --> OUT["answer + verified citations"]
 ```
 
-Sequence diagrams for answering a question, applying a change release, startup and the
-eval run, plus the graph schema and the version lifecycle, are in
+This is the main flow at a glance. The detailed system diagram, the sequence diagrams
+(answering a question, applying a change release, `docker compose up`, the eval run), the
+graph schema and the version lifecycle are in
 **[submission/ARCHITECTURE.md](submission/ARCHITECTURE.md)**.
 
 ## Results
