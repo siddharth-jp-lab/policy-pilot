@@ -71,7 +71,8 @@ All 117 public questions, scored by an LLM judge, before and after the change re
 | Run | State | Correct | Refusal OK | Citation doc recall | Quote valid |
 |---|---|---|---|---|---|
 | r0 | before any release | 0.92 | 0.97 | 0.80 | 1.00 |
-| r3 | after all 3 releases | **0.94** | 0.97 | 0.80 | 1.00 |
+| r3 | after all 3 releases | 0.94 | 0.97 | 0.80 | 1.00 |
+| r4 | after all 3 releases, final system (refusal fix) | **0.94** | **0.99** | **0.84** | 1.00 |
 
 The questions that depend on a release flip exactly when it lands. On Nov 26 the debit-card
 threshold stays at $250, because the new procedure is published but still pending. On Dec 2
@@ -191,7 +192,7 @@ Tests that need the dataset are skipped when it has not been fetched.
 | [ARCHITECTURE.md](submission/ARCHITECTURE.md) | System and sequence diagrams, graph schema, version handling, what was tried and dropped |
 | [EVAL_REPORT.md](submission/EVAL_REPORT.md) | Scores per question type before and after each release, five failures analysed |
 | [eval_runs.md](submission/eval_runs.md) | Per-run tables and the per-question before/after diff |
-| [predictions.jsonl](submission/predictions.jsonl) | 117 answers after all releases |
+| [predictions.jsonl](submission/predictions.jsonl) | 117 answers after all releases (final run r4) |
 | [changes_applied.md](submission/changes_applied.md) | What the system did for each change event |
 | [registry_checks.md](submission/registry_checks.md) | 88 DMS registry vs document discrepancies |
 | [Demo video](submission/demo/policypilot-demo.mp4) | 6 minutes, script in [DEMO.md](submission/DEMO.md) |
