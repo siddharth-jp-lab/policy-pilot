@@ -124,8 +124,24 @@ class GraphIndex:
             return []
         texts = [_header(v) + (v.text or "") for v in versions]
         ids = [v.vid for v in versions]
+        await self._clear_unfinished(ids)
         await rag.ainsert(texts, ids=ids, file_paths=ids)
         return ids
+
+    async def _clear_unfinished(self, ids: list[str]) -> None:
+        """Drop failed/partial entries so LightRAG reprocesses them instead of flagging duplicates."""
+        rag = await self.rag()
+        try:
+            existing = await rag.doc_status.get_by_ids(ids)
+        except Exception:  # pragma: no cover - storage API differences
+            return
+        for vid, rec in zip(ids, existing, strict=False):
+            if not rec:
+                continue
+            status = rec.get("status") if isinstance(rec, dict) else getattr(rec, "status", None)
+            if str(getattr(status, "value", status)).lower() != "processed":
+                log.info("LightRAG: clearing unfinished entry %s (%s)", vid, status)
+                await rag.adelete_by_doc_id(vid)
 
     async def delete(self, vid: str) -> None:
         rag = await self.rag()

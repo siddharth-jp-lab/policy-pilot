@@ -116,8 +116,11 @@ the challenge data are skipped when it has not been fetched.
   questions were judged before that (0.94 correct; see EVAL_REPORT).
   `submission/predictions.jsonl` and the after-release runs need credits. Then run
   `scripts/run_eval_suite.sh` (one command, resumable).
-- The Docker image is written but was not verified end to end in this session: the local
-  Docker Desktop could not pull the base image. `uv run` works as described above.
+- `docker compose up` verified from a fresh public clone (2026-12-06): data fetched, 364
+  versions stored, prebuilt index downloaded, 3 releases applied, healthy in about 3.5
+  minutes. Without `OPENAI_API_KEY` the server still starts: UI, `/health`, `/documents` and
+  `/changes` work and `/ask` returns 503. With a key, startup also adds any version missing
+  from the graph (the 5 release versions) via `policy-pilot index`.
 
 ## Deliverables
 

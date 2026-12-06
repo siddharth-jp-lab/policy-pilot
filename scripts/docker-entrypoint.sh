@@ -24,10 +24,20 @@ if [ ! -f var/lightrag/kv_store_doc_status.json ]; then
   esac
 fi
 
+if [ -z "${OPENAI_API_KEY:-}" ]; then
+  echo "[policypilot] OPENAI_API_KEY is not set: documents and change feed work, /ask returns 503 until it is set"
+fi
+
 if [ "${APPLY_RELEASES:-all}" != "none" ]; then
+  # graph updates need the embedding/extraction models; without a key, update the store only
   graph_flag="--graph"
-  [ "${USE_LIGHTRAG:-1}" = "0" ] && graph_flag="--no-graph"
+  if [ "${USE_LIGHTRAG:-1}" = "0" ] || [ -z "${OPENAI_API_KEY:-}" ]; then graph_flag="--no-graph"; fi
   uv run --no-dev policy-pilot apply-changes --release "${APPLY_RELEASES:-all}" $graph_flag
+fi
+
+if [ "${USE_LIGHTRAG:-1}" != "0" ] && [ -n "${OPENAI_API_KEY:-}" ]; then
+  # add any version not yet in the graph (e.g. releases applied while no key was set); no-op otherwise
+  uv run --no-dev policy-pilot index || echo "[policypilot] graph catch-up failed; search still uses BM25 + the existing graph"
 fi
 
 exec "$@"
