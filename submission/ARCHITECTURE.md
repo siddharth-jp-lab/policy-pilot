@@ -61,7 +61,7 @@ public questions.
 
 | Component | File | Responsibility |
 |---|---|---|
-| Fetch | `scripts/fetch_data.sh` | Sparse clone of `data/ changes/ eval/` from the challenge repo; data is never committed |
+| Fetch | `scripts/fetch_data.sh` | Sparse clone of `data/ changes/ eval/` from the dataset repo; data is never committed |
 | Parsers | `ingest/parsers.py`, `ingest/ocr.py` | Faithful text with pipe tables and list numbers. Scanned PDFs use vision OCR (cached by sha256 in `cache/ocr/`, committed), with tesseract as fallback. Page headers/footers are stripped and table rows split across pages are re-joined |
 | Metadata | `ingest/metadata.py` | IDs, versions, dates from control tables, wiki headers, "Version N — Effective …" lines, email headers, filenames; doc-type and authority rank |
 | Corpus build | `ingest/corpus.py` | Registry cross-check, lineage families, copy detection, validity windows, reference edges, chunking |

@@ -4,7 +4,7 @@ set -euo pipefail
 cd /app
 
 if [ ! -f data/challenge/data/registry/dms_export.csv ]; then
-  echo "[policypilot] fetching challenge data"
+  echo "[policypilot] fetching dataset"
   scripts/fetch_data.sh
 fi
 

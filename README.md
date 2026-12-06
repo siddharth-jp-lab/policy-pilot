@@ -4,10 +4,11 @@ Ask any question about Harborline Bank's Reg E / Reg Z dispute rules **for any d
 a short answer, the governing document and version, exact quotes (checked in code against the
 source text), and the regulation references.
 
-It is built for the [p1-policypilot challenge](https://github.com/fnusatvik07/p1-policypilot):
-364 documents from 5 systems, several versions each, renumbered procedures, unofficial copies,
-temporary exceptions, a DMS registry that is wrong in places, a case database, and a change
-feed of 3 releases.
+The corpus is messy on purpose: 364 documents from 5 systems, several versions each,
+renumbered procedures, unofficial copies, temporary exceptions, a DMS registry that is wrong in
+places, a case database, and a change feed of 3 releases. The synthetic dataset is fetched
+from [fnusatvik07/p1-policypilot](https://github.com/fnusatvik07/p1-policypilot) by
+`scripts/fetch_data.sh`; it is never committed here.
 
 ```
 question + as-of date
@@ -44,7 +45,7 @@ curl -s localhost:8000/ask -H 'content-type: application/json' \
   -d '{"question": "What is the auto-provisional credit threshold for debit card claims?", "as_of": "2026-12-02"}'
 ```
 
-The first start fetches the challenge data and builds the version store (about a minute,
+The first start fetches the dataset and builds the version store (about a minute,
 plus about 2 minutes of one-time OCR calls if `cache/ocr` is missing). It then downloads the
 prebuilt LightRAG index (`INDEX_MODE=download`, the default). Set `INDEX_MODE=build` to build
 the graph yourself (about 1 hour of gpt-5.4-mini calls), or `INDEX_MODE=off` for BM25-only
@@ -105,7 +106,7 @@ Tests cover the business-day calendar (Thanksgiving, Juneteenth, Columbus Day, C
 metadata extraction, the PDF table repair, validity windows across the DOP→CPS-SOP
 renumbering, pending/retired/deleted states, citation verification, the change feed
 (upsert/retire/delete/sha mismatch/idempotency) and the read-only SQL guard. Tests that need
-the challenge data are skipped when it has not been fetched.
+the dataset are skipped when it has not been fetched.
 
 ## Status
 

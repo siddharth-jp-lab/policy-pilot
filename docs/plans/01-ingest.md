@@ -6,7 +6,7 @@ found verbatim later.
 
 **Decisions**
 - Data is not committed: `scripts/fetch_data.sh` sparse-clones `data/ changes/ eval/` from
-  the challenge repo (idempotent).
+  the dataset repo (idempotent).
 - One parser per format, all emitting the same light markup: headings as lines, tables as
   `| a | b |` rows, list numbers kept (`1.`, `2.`), because reference quotes use them.
 - .docx: walk the body in order (paragraphs + tables), resolve numbering (including

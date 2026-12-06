@@ -30,7 +30,7 @@ SEGMENTS = [
     {
         "kind": "card",
         "card": "compose.html",
-        "say": "One command starts it. docker compose up fetches the challenge data, builds the version store, "
+        "say": "One command starts it. docker compose up fetches the dataset, builds the version store, "
         "downloads the prebuilt LightRAG graph index, applies the three change releases, and serves the API and web UI on port 8000. "
         "This is a real log from a fresh clone.",
     },

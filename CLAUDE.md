@@ -1,15 +1,15 @@
 # policy-pilot
 
 PolicyPilot answers Reg E / Reg Z dispute-rule questions over Harborline Bank's 364 changing,
-conflicting documents, for any as-of date, with verified citations. Challenge brief:
-https://github.com/fnusatvik07/p1-policypilot (data fetched into `data/challenge/`).
+conflicting documents, for any as-of date, with verified citations. Dataset source:
+https://github.com/fnusatvik07/p1-policypilot (fetched into `data/challenge/`).
 
 Python 3.13 package managed with **uv** (src layout: `src/policy_pilot/`).
 
 ## Commands
 - Install / sync deps: `uv sync`
 - Add a dependency: `uv add <pkg>` (dev-only: `uv add --dev <pkg>`)
-- Fetch challenge data: `scripts/fetch_data.sh`
+- Fetch the dataset: `scripts/fetch_data.sh`
 - Ingest (store + LightRAG graph): `uv run policy-pilot ingest` (`--no-graph` for store only)
 - Ask: `uv run policy-pilot ask "question" --as-of 2026-11-23`
 - Apply change releases: `uv run policy-pilot apply-changes`
