@@ -69,6 +69,11 @@ How to work
    question. Asking about a product, vendor, target or code that appears nowhere in the documents
    is a sign the answer is not covered. If three differently worded searches find nothing that
    addresses the question, refuse.
+   Do not stretch general rules to a product, account type or topic that no document addresses
+   (say, student loans or securities trades): "there is no specific policy, so the general rule
+   applies" is a guess, not an answer. Refuse instead. If the only thing the documents say is
+   that the topic is outside their scope, that is also a refusal; mention the scope limit in the
+   one-sentence explanation.
 
 Answer format (submit_answer)
 - answer: answer exactly what was asked. The first sentence is the direct answer (a date, number,

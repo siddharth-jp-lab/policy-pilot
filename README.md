@@ -112,10 +112,10 @@ the challenge data are skipped when it has not been fetched.
 - Built and tested: ingest of all 364 documents, the version store, the LightRAG index
   (360 versions), retrieval, the agent, citation checking, the change feed (3 releases
   applied), CLI, API, and 29 unit tests.
-- **Pending: the OpenAI account ran out of credits during the first full evaluation.** 50
-  questions were judged before that (0.94 correct; see EVAL_REPORT).
-  `submission/predictions.jsonl` and the after-release runs need credits. Then run
-  `scripts/run_eval_suite.sh` (one command, resumable).
+- Evaluation (2026-12-06): **0.92 correct on all 117 questions before the releases (r0) and
+  0.94 after all three (r3)**. The release-dependent questions flip as expected. Quote
+  validity is 1.00. See [EVAL_REPORT](submission/EVAL_REPORT.md).
+  `submission/predictions.jsonl` holds the 117 r3 answers.
 - `docker compose up` verified from a fresh public clone (2026-12-06): data fetched, 364
   versions stored, prebuilt index downloaded, 3 releases applied, healthy in about 3.5
   minutes. Without `OPENAI_API_KEY` the server still starts: UI, `/health`, `/documents` and
@@ -124,7 +124,8 @@ the challenge data are skipped when it has not been fetched.
 
 ## Deliverables
 
-- `submission/predictions.jsonl`: written by `scripts/run_eval_suite.sh` (pending, see Status)
+- [submission/predictions.jsonl](submission/predictions.jsonl): 117 answers after all releases (run r3)
+- [submission/eval_runs.md](submission/eval_runs.md): per-run tables and per-question before/after diff
 - [submission/ARCHITECTURE.md](submission/ARCHITECTURE.md)
 - [submission/EVAL_REPORT.md](submission/EVAL_REPORT.md)
 - [submission/changes_applied.md](submission/changes_applied.md)

@@ -149,7 +149,16 @@ async def run_eval(
 
     async def one(q: dict) -> dict:
         if q["id"] in done:
-            return done[q["id"]]
+            row = done[q["id"]]
+            if row.get("correct") is None and not row["prediction"].get("refused"):
+                # answer kept from an earlier attempt; only the judge failed, so grade it now
+                try:
+                    row["correct"], row["judge_reason"] = await judge.grade(
+                        q, row["prediction"]["answer"]
+                    )
+                except Exception as exc:
+                    log.warning("judge failed again on %s: %s", q["id"], exc)
+            return row
         async with sem:
             t0 = time.time()
             try:
@@ -258,8 +267,9 @@ def summarize(rows: list[dict]) -> dict:
                 "reason": r["judge_reason"],
             }
             for r in rows
-            if r["correct"] < 1
+            if r["correct"] is None or r["correct"] < 1
         ],
+        "not_judged": sum(1 for r in rows if r["correct"] is None),
     }
 
 
