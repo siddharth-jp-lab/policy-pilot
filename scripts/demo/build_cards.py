@@ -185,16 +185,45 @@ page(
 )
 print("cards:", sorted(p.name for p in CARDS.iterdir()))
 
-# 7. architecture diagram (from submission/ARCHITECTURE.md)
+# 7. architecture diagram: the Mermaid system diagram of ARCHITECTURE.md §2, rendered to PNG
+# with mermaid-cli at a readable width and panned top to bottom while the narration plays
 arch = (REPO / "submission/ARCHITECTURE.md").read_text()
-block = arch.split("```")[1].strip("\n").splitlines()
-page(
-    "arch.html",
-    "Architecture",
-    "submission/ARCHITECTURE.md",
-    "<pre style='font-size:11.5px;line-height:1.32;max-height:660px'>"
-    + "\n".join(f"<span class='l'>{html.escape(ln)}</span>" for ln in block)
-    + "</pre>",
+src = re.search(r"```mermaid\n(flowchart.*?)```", arch, re.S).group(1)
+(CARDS / "arch.mmd").write_text(src)
+(CARDS / "puppeteer.json").write_text('{"args": ["--no-sandbox"]}')
+subprocess.run(
+    [
+        "npx",
+        "-y",
+        "@mermaid-js/mermaid-cli@11",
+        "-p",
+        str(CARDS / "puppeteer.json"),
+        "-i",
+        str(CARDS / "arch.mmd"),
+        "-o",
+        str(CARDS / "arch.png"),
+        "-w",
+        "1000",
+        "-s",
+        "2",
+        "-b",
+        "white",
+    ],
+    check=True,
+    capture_output=True,
 )
-
+PAN_S = 30
+(CARDS / "arch.html").write_text(
+    "<!doctype html><html><head><meta charset='utf-8'><style>"
+    + CSS
+    + ".mm{background:#fff;border-radius:10px;height:650px;overflow:hidden;position:relative}"
+    "#pan{position:absolute;left:50%;top:0;width:900px;margin-left:-450px}"
+    "#pan img{width:900px;display:block}</style></head><body><div class='wrap'>"
+    "<h1>Architecture</h1><h2>submission/ARCHITECTURE.md · system diagram (Mermaid)</h2>"
+    "<div class='mm'><div id='pan'><img id='im' src='arch.png'></div></div></div>"
+    "<script>const im=document.getElementById('im');function go(){const d=im.getBoundingClientRect().height-650;"
+    f"setTimeout(()=>{{const p=document.getElementById('pan');p.style.transition='transform {PAN_S}s linear';"
+    "p.style.transform='translateY(-'+Math.max(0,d)+'px)'},1500)}if(im.complete)go();else im.onload=go;</script>"
+    "</body></html>"
+)
 print("extra cards ok")

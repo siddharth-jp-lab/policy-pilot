@@ -10,22 +10,15 @@ places, a case database, and a change feed of 3 releases. The synthetic dataset 
 from [fnusatvik07/p1-policypilot](https://github.com/fnusatvik07/p1-policypilot) by
 `scripts/fetch_data.sh`; it is never committed here.
 
-```
-question + as-of date
-        │
-        ▼
- ┌─────────────── agent (OpenAI Responses API, gpt-5.5) ───────────────┐
- │ search_documents ─► BM25 (SQLite FTS5) ⊕ LightRAG graph+vectors      │
- │                      └─ filtered by each version's status on as-of   │
- │ read_document / list_versions / related_documents                    │
- │ compute_deadline / elapsed_days  (Fed holiday calendar)              │
- │ lookup_case / query_case_database (read-only SQL)                    │
- │ regulation_text / official_interpretation (Reg E, Reg Z by date)     │
- │ submit_answer ─► citation checker (quote must be in that version)    │
- └──────────────────────────────────────────────────────────────────────┘
-        │
-        ▼
-answer · citations [{doc_id, version, quote}] · reg_refs · refused
+```mermaid
+flowchart LR
+    Q["Question + as-of date"] --> A["Agent<br/>OpenAI Responses API, gpt-5.5<br/>budgeted tool loop"]
+    A -- search_documents --> S["BM25 (SQLite FTS5) ⊕ LightRAG<br/>fused with RRF<br/>→ filtered by status on the as-of date"]
+    S -- "hits + hidden matches" --> A
+    A <--> T["Tools<br/>read_document · list_versions · related_documents<br/>compute_deadline · elapsed_days (Fed calendar)<br/>lookup_case · query_case_database (read-only SQL)<br/>regulation_text (Reg E / Reg Z by date)"]
+    A -- submit_answer --> C["Citation checker<br/>every quote must be in that version"]
+    C -- "problems: retry (≤ 3)" --> A
+    C -- verified --> O["answer · citations {doc_id, version, quote}<br/>reg_refs · refused"]
 ```
 
 See [submission/ARCHITECTURE.md](submission/ARCHITECTURE.md) for the design and
