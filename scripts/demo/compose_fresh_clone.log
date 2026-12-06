@@ -1,0 +1,60 @@
+ Container pp-fresh-policypilot-1 Starting 
+ Container pp-fresh-policypilot-1 Started 
+healthy after 210s
+policypilot-1  | [policypilot] fetching challenge data
+policypilot-1  | [policypilot] building version store
+policypilot-1  | store: 364 document versions, 88 registry discrepancies recorded
+policypilot-1  | downloading https://github.com/siddharth-jp-lab/policy-pilot/releases/download/index-v1/lightrag-index.tar.gz
+policypilot-1  | LightRAG index installed in /app/var/lightrag
+policypilot-1  | ERROR: extract LLM func: Error in decorated function for task 281471966851360_594.616407893: 'OPENAI_API_KEY'
+policypilot-1  | ERROR: extract LLM func: Error in decorated function for task 281471966851712_594.61670331: 'OPENAI_API_KEY'
+policypilot-1  | ERROR: extract LLM func: Error in decorated function for task 281471966851536_594.617156268: 'OPENAI_API_KEY'
+policypilot-1  | ERROR: extract LLM func: Error in decorated function for task 281471966852240_594.617494852: 'OPENAI_API_KEY'
+policypilot-1  | ERROR: Failed to extract entities and relationships: 'C[1/5]: CPS-SOP-211@3-chunk-001: OPENAI_API_KEY'
+policypilot-1  | ERROR: Traceback (most recent call last):
+policypilot-1  |   File "/app/src/policy_pilot/index.py", line 71, in llm
+policypilot-1  | ERROR: Failed to extract document 1/1: CPS-SOP-211@3
+policypilot-1  | 2026-12-06 05:17:32,891 INFO policy_pilot.changes: release-01_2026-11-25 evt_r1_001 UPSERT -> applied
+policypilot-1  | ERROR: extract LLM func: Error in decorated function for task 281471966845904_594.790039477: 'OPENAI_API_KEY'
+policypilot-1  | ERROR: Failed to extract entities and relationships: 'C[1/1]: OB-2026-21@1-chunk-000: OPENAI_API_KEY'
+policypilot-1  | ERROR: Traceback (most recent call last):
+policypilot-1  |   File "/app/src/policy_pilot/index.py", line 71, in llm
+policypilot-1  | ERROR: Failed to extract document 1/1: OB-2026-21@1
+policypilot-1  | 2026-12-06 05:17:33,058 INFO policy_pilot.changes: release-01_2026-11-25 evt_r1_002 UPSERT -> applied
+policypilot-1  | release-01_2026-11-25 evt_r1_001: applied Added CPS-SOP-211 v3 (effective 2026-12-01, published 2026-11-25); file overwritten at sharepoint/Disputes Ops Library/Pr
+policypilot-1  | release-01_2026-11-25 evt_r1_002: applied Added OB-2026-21 v1 (effective 2026-11-25, published 2026-11-25); file created at sharepoint/Disputes Ops Library/Memos a
+policypilot-1  | ERROR: extract LLM func: Error in decorated function for task 281471872350912_594.948810894: 'OPENAI_API_KEY'
+policypilot-1  | ERROR: Failed to extract entities and relationships: 'C[1/1]: OB-2026-21@2-chunk-000: OPENAI_API_KEY'
+policypilot-1  | ERROR: Traceback (most recent call last):
+policypilot-1  |   File "/app/src/policy_pilot/index.py", line 71, in llm
+policypilot-1  | ERROR: Failed to extract document 1/1: OB-2026-21@2
+policypilot-1  | 2026-12-06 05:17:33,216 INFO policy_pilot.changes: release-02_2026-11-27 evt_r2_003 UPSERT -> applied
+policypilot-1  | ERROR: extract LLM func: Error in decorated function for task 281471966851536_595.101908602: 'OPENAI_API_KEY'
+policypilot-1  | ERROR: Failed to extract entities and relationships: 'C[1/1]: MEMO-2026-11@1-chunk-000: OPENAI_API_KEY'
+policypilot-1  | ERROR: Traceback (most recent call last):
+policypilot-1  |   File "/app/src/policy_pilot/index.py", line 71, in llm
+policypilot-1  | ERROR: Failed to extract document 1/1: MEMO-2026-11@1
+policypilot-1  | 2026-12-06 05:17:33,370 INFO policy_pilot.changes: release-02_2026-11-27 evt_r2_005 UPSERT -> applied
+policypilot-1  | 2026-12-06 05:17:33,371 INFO policy_pilot.changes: release-02_2026-11-27 evt_r2_090 RETIRE -> applied
+policypilot-1  | 2026-12-06 05:17:33,374 INFO policy_pilot.changes: release-02_2026-11-27 evt_r2_091 DELETE -> applied
+policypilot-1  | release-02_2026-11-27 evt_r2_003: applied Added OB-2026-21 v2 (effective 2026-11-27, published 2026-11-27); file overwritten at sharepoint/Disputes Ops Library/Mem
+policypilot-1  | release-02_2026-11-27 evt_r2_005: applied Added MEMO-2026-11 v1 (effective 2026-11-27, published 2026-11-27); file created at sharepoint/Disputes Ops Library/Memos
+policypilot-1  | release-02_2026-11-27 evt_r2_090: applied Retired WI-031@1 from 2026-11-27: excluded from search for dates on/after 2026-11-27, kept for history and earlier as-of 
+policypilot-1  | release-02_2026-11-27 evt_r2_091: applied Deleted DOP-211@2#copy1 (shared-drive/S_CPS_Disputes/Legacy/Provisional Credit Procedure FINAL.docx): text and search chu
+policypilot-1  | ERROR: extract LLM func: Error in decorated function for task 281471872348448_595.265218102: 'OPENAI_API_KEY'
+policypilot-1  | ERROR: Failed to extract entities and relationships: 'C[1/1]: OB-2026-21@3-chunk-000: OPENAI_API_KEY'
+policypilot-1  | ERROR: Traceback (most recent call last):
+policypilot-1  |   File "/app/src/policy_pilot/index.py", line 71, in llm
+policypilot-1  | ERROR: Failed to extract document 1/1: OB-2026-21@3
+policypilot-1  | 2026-12-06 05:17:33,534 INFO policy_pilot.changes: release-03_2026-11-28 evt_r3_004 UPSERT -> applied
+policypilot-1  | release-03_2026-11-28 evt_r3_004: applied Added OB-2026-21 v3 (effective 2026-11-28, published 2026-11-28); file overwritten at sharepoint/Disputes Ops Library/Mem
+policypilot-1  | ERROR: Embedding func: Error in decorated function for task 281472105607104_595.319151685: 'OPENAI_API_KEY'
+policypilot-1  | ERROR: [] Error embedding pending vector ops (upserts=9): 'OPENAI_API_KEY'
+policypilot-1  | ERROR: Failed to finalize chunks_vdb: 'OPENAI_API_KEY'
+policypilot-1  | ERROR: Failed to finalize 1 storages: chunks_vdb
+policypilot-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+{"status":"ok","versions":369,"graph":true,"releases_applied":"[\"release-01_2026-11-25\", \"release-02_2026-11-27\", \"release-03_2026-11-28\"]"}
+/ = 200
+{"detail":"OPENAI_API_KEY is not set; add it to .env to ask questions"}
+{"doc_id":"CPS-SOP-211","as_of":"2026-11-26","versions":[{"version":1,"title":"Provisional Credit","path":"sharepoint/Disputes Ops Library/Procedures/_Versions/CPS-SOP-211 Provisional Credit v1.docx","copy_of":null,"effective_from":"2023-06-05","effective_to":"2025-01-15","retired_on":null,"deleted_
+[exited with code 0]

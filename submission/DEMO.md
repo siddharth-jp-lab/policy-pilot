@@ -1,6 +1,18 @@
 # Demo video script (about 5 minutes)
 
-This is the script, and every command in it works against the repository as committed.
+The video is generated from the real system by `scripts/demo/make_video.sh`. That script
+records the web UI answering live questions (headless Chrome via Playwright), adds cards built
+from real outputs (the fresh-clone `docker compose up` log, `/documents`, `/changes`, the eval
+summary and `pytest`), narrates with macOS `say`, and writes
+`submission/demo/policypilot-demo.mp4`, about 6–7 minutes long. The wait for each answer is
+trimmed in the edit; the UI still shows the real time each answer took.
+
+**Status:** the scripts are committed. The recording itself is pending because the OpenAI
+account ran out of credits again (2026-12-06). With credits:
+`uv run policy-pilot serve &` then `scripts/demo/make_video.sh`.
+
+The outline below is what the video covers. The exact narration and questions are in
+`scripts/demo/record.py`.
 
 1. **Start (30 s).** `cp .env.example .env` (add the key), then `docker compose up`. Point out
    the log lines: data fetched, 364 versions stored, index downloaded, releases 01–03 applied,
