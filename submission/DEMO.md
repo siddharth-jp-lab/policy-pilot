@@ -4,12 +4,12 @@ The video is generated from the real system by `scripts/demo/make_video.sh`. Tha
 records the web UI answering live questions (headless Chrome via Playwright), adds cards built
 from real outputs (the fresh-clone `docker compose up` log, `/documents`, `/changes`, the eval
 summary and `pytest`), narrates with macOS `say`, and writes
-`submission/demo/policypilot-demo.mp4`, about 6–7 minutes long. The wait for each answer is
+`submission/demo/policypilot-demo.mp4`, about 7 minutes long. The wait for each answer is
 trimmed in the edit; the UI still shows the real time each answer took.
 
-**Video:** [submission/demo/policypilot-demo.mp4](demo/policypilot-demo.mp4) (6 min 41 s,
-subtitles burned in, captions also in [policypilot-demo.srt](demo/policypilot-demo.srt);
-recorded 2026-12-06 against the live system after all three releases). A 1 min 48 s highlight
+**Video:** [submission/demo/policypilot-demo.mp4](demo/policypilot-demo.mp4) (7 min 21 s,
+natural-voice narration (OpenAI TTS), subtitles burned in, captions also in [policypilot-demo.srt](demo/policypilot-demo.srt);
+recorded 2026-12-06 against the live system after all three releases). A 2-minute highlight
 clip for social posts is at [submission/demo/policypilot-clip.mp4](demo/policypilot-clip.mp4).
 To regenerate: `uv run policy-pilot serve &` then `scripts/demo/make_video.sh`.
 

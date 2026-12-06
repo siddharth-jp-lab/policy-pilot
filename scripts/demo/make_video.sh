@@ -11,6 +11,6 @@ PW=(uv run --no-project --with playwright)
 EVAL_RUN="${EVAL_RUN:-r3}" "${PW[@]}" python scripts/demo/build_cards.py
 rm -rf var/demo/out
 "${PW[@]}" python scripts/demo/record.py var/demo/out
-uv run --no-project python scripts/demo/narrate.py var/demo/out  # chunked narration + caption timings
+uv run python scripts/demo/narrate.py var/demo/out  # chunked narration + caption timings
 mkdir -p submission/demo
 uv run --no-project python scripts/demo/assemble.py var/demo/out submission/demo/policypilot-demo.mp4
