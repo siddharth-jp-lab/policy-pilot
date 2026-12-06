@@ -14,13 +14,13 @@ regulation references. When the documents don't cover something, it says so.
 
 ## Demo
 
-[![PolicyPilot demo: click to watch the 6-minute video](submission/demo/preview.gif)](submission/demo/policypilot-demo.mp4)
+[![PolicyPilot demo: click to watch the 7-minute video](submission/demo/preview.gif)](submission/demo/policypilot-demo.mp4)
 
-▶ **[Watch the 6-minute demo](submission/demo/policypilot-demo.mp4)** (recorded against the
+▶ **[Watch the 7-minute demo (narrated, with subtitles)](submission/demo/policypilot-demo.mp4)** (recorded against the
 live system): one-command start, the same question on three dates, a change release taking
 effect, a conflicting wiki page, an unofficial shared-drive copy, a multi-hop audit question,
 a holiday-aware deadline, a case-database check, and a "not covered" answer.
-[1-minute-45 highlight clip](submission/demo/policypilot-clip.mp4).
+[1-minute-48 highlight clip](submission/demo/policypilot-clip.mp4).
 
 ## Why this is hard
 
@@ -195,7 +195,7 @@ Tests that need the dataset are skipped when it has not been fetched.
 | [predictions.jsonl](submission/predictions.jsonl) | 117 answers after all releases (final run r4) |
 | [changes_applied.md](submission/changes_applied.md) | What the system did for each change event |
 | [registry_checks.md](submission/registry_checks.md) | 88 DMS registry vs document discrepancies |
-| [Demo video](submission/demo/policypilot-demo.mp4) | 6 minutes, script in [DEMO.md](submission/DEMO.md) |
+| [Demo video](submission/demo/policypilot-demo.mp4) | 6 min 41 s, subtitles burned in ([.srt](submission/demo/policypilot-demo.srt)), script in [DEMO.md](submission/DEMO.md) |
 
 The dataset is synthetic and is fetched from
 [fnusatvik07/p1-policypilot](https://github.com/fnusatvik07/p1-policypilot) by

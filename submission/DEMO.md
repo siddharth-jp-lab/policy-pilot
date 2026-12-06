@@ -7,13 +7,14 @@ summary and `pytest`), narrates with macOS `say`, and writes
 `submission/demo/policypilot-demo.mp4`, about 6–7 minutes long. The wait for each answer is
 trimmed in the edit; the UI still shows the real time each answer took.
 
-**Video:** [submission/demo/policypilot-demo.mp4](demo/policypilot-demo.mp4) (6 min 10 s,
-recorded 2026-12-06 against the live system after all three releases). A 1 min 45 s highlight
+**Video:** [submission/demo/policypilot-demo.mp4](demo/policypilot-demo.mp4) (6 min 41 s,
+subtitles burned in, captions also in [policypilot-demo.srt](demo/policypilot-demo.srt);
+recorded 2026-12-06 against the live system after all three releases). A 1 min 48 s highlight
 clip for social posts is at [submission/demo/policypilot-clip.mp4](demo/policypilot-clip.mp4).
 To regenerate: `uv run policy-pilot serve &` then `scripts/demo/make_video.sh`.
 
-The outline below is what the video covers. The exact narration and questions are in
-`scripts/demo/record.py`.
+The outline below is what the video covers. The questions and card narration are in
+`scripts/demo/record.py`; the narration for each answer is in `scripts/demo/narration.json`.
 
 1. **Start (30 s).** `cp .env.example .env` (add the key), then `docker compose up`. Point out
    the log lines: data fetched, 364 versions stored, index downloaded, releases 01–03 applied,
