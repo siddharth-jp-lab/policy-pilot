@@ -166,7 +166,7 @@ prebuilt index is published as release `index-v1`, so a reviewer does not pay th
 
 ## 6. Notes on r4
 
-- r4 was cut off once by the API key's spend limit and resumed. The resume re-asks the
+- r4 was interrupted once and resumed. The resume re-asks the
   errored questions and re-judges answers whose judge call had failed. The 36 questions
   answered on the resume also ran with the quote-length cap (quotes over 400 characters are
   sent back to the model, then trimmed). That cap was added between the two halves of the run.

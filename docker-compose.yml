@@ -9,7 +9,7 @@ services:
       - path: .env
         required: false
     environment:
-      # where the challenge data comes from (sparse git clone)
+      # where the dataset comes from (sparse git clone)
       CHALLENGE_REPO_URL: ${CHALLENGE_REPO_URL:-https://github.com/fnusatvik07/p1-policypilot.git}
       # LightRAG index: "download" a prebuilt index, "build" it (OpenAI calls, ~1 h), or "off"
       INDEX_MODE: ${INDEX_MODE:-download}
@@ -17,7 +17,7 @@ services:
       # change releases to apply at startup: all | none | release-01...
       APPLY_RELEASES: ${APPLY_RELEASES:-all}
     volumes:
-      - ./data:/app/data       # fetched challenge data (kept between runs)
+      - ./data:/app/data       # fetched dataset (kept between runs)
       - ./var:/app/var         # store, LightRAG index, eval output
       - ./cache:/app/cache     # OCR + regulation caches
       - ./submission:/app/submission

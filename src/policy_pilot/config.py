@@ -22,7 +22,7 @@ def _env(name: str, default: str) -> str:
 
 @dataclass(frozen=True)
 class Settings:
-    # where the challenge repo was fetched (scripts/fetch_data.sh)
+    # where the dataset repo was fetched (scripts/fetch_data.sh)
     challenge_dir: Path = field(
         default_factory=lambda: Path(_env("CHALLENGE_DIR", str(PROJECT_ROOT / "data/challenge")))
     )

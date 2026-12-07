@@ -8,7 +8,7 @@ CHALLENGE = ROOT / "data" / "challenge"
 
 requires_data = pytest.mark.skipif(
     not (CHALLENGE / "data" / "real" / "calendar" / "us_federal_holidays.csv").exists(),
-    reason="challenge data not fetched (scripts/fetch_data.sh)",
+    reason="dataset not fetched (scripts/fetch_data.sh)",
 )
 
 
